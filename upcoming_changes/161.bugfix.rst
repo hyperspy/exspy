@@ -1,0 +1,1 @@
+Fix :meth:`~.models.EELSModel.disable_free_onset_energy`, which enabled the automatic freeing of the onset energy instead of disabling it.

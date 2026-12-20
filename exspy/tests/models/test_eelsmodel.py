@@ -331,6 +331,19 @@ class TestEELSModel:
         assert not m.components.B_K.active
         assert not m.components.C_K.active
 
+    def test_enable_disable_free_onset_energy(self):
+        m = self.m
+        m.enable_free_onset_energy()
+        assert m.components.B_K.free_onset_energy
+        assert m.components.C_K.free_onset_energy
+
+        m.disable_free_onset_energy(["B_K"])
+        assert not m.components.B_K.free_onset_energy
+        assert m.components.C_K.free_onset_energy
+
+        m.disable_free_onset_energy()
+        assert not m.components.C_K.free_onset_energy
+
     def test_set_all_edges_intensities_positive(self):
         m = self.m
         m.components.B_K.intensity.ext_force_positive = False
